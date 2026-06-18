@@ -1,0 +1,64 @@
+name: filter — build & test (macOS)
+
+# filter is a native macOS menu-bar app, so it can only be compiled on a Mac.
+# The floatbird build VM is Linux with no Swift toolchain or Apple frameworks,
+# so this workflow is the verification path: a GitHub-hosted macOS runner
+# compiles the app, assembles the .app bundle, and runs the matcher tests.
+# Each build step runs even if an earlier one failed, so a single run surfaces
+# as many errors as possible. Scoped to filter/** to keep macOS minutes minimal.
+#
+# ONE-TIME INSTALL (Aaron): the agent's token lacks the `workflow` scope, so it
+# cannot commit under .github/workflows/ itself. Copy this file there once:
+#
+#     cp filter/ci/filter.yml .github/workflows/filter.yml
+#     git add .github/workflows/filter.yml && git commit && git push
+#
+# After that, every push touching filter/** compiles filter in CI and the agent
+# can read the errors from the PR checks and fix them — no manual Mac compile.
+
+on:
+  push:
+    paths:
+      - "filter/**"
+      - ".github/workflows/filter.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: filter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: filter
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain versions
+        run: |
+          swift --version
+          xcodebuild -version
+
+      - name: Matcher behavioural check (OS-independent)
+        if: ${{ !cancelled() }}
+        run: make test-logic
+
+      - name: Build release binary
+        if: ${{ !cancelled() }}
+        run: swift build -c release
+
+      - name: Assemble .app bundle
+        if: ${{ !cancelled() }}
+        run: make app
+
+      - name: Verify bundle layout
+        if: ${{ !cancelled() }}
+        run: |
+          test -f filter.app/Contents/MacOS/filter
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" filter.app/Contents/Info.plist
+
+      - name: Run matcher tests
+        if: ${{ !cancelled() }}
+        run: swift test

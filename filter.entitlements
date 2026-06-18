@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- filter ships via Developer ID + notarization (like peal/btkey), NOT the
+         Mac App Store, so it is deliberately NOT sandboxed. The App Sandbox is
+         only mandatory for App Store distribution; for a notarized menu-bar
+         utility it buys nothing here and actively breaks the two things filter
+         must do:
+
+         1. Read the Notification Center store. The store lives under another
+            app group's container, reachable only with Full Disk Access — a TCC
+            grant the user makes in System Settings. The sandbox would deny it
+            outright regardless of that grant.
+         2. Get notification authorization. As peal found (see its
+            entitlements), usernotificationd refuses authorization for a
+            sandboxed build whose code identity isn't a real, stable signature,
+            so a local ad-hoc build's "Allow" button does nothing. Dropping the
+            sandbox lets an ad-hoc `make run` get the prompt, so filter is
+            testable on any Mac without a paid Developer cert.
+
+         Access stays gated: reading the store needs the user's Full Disk Access
+         grant, notifications need the user's Notifications grant, and the
+         distributed build runs under the Hardened Runtime (required for
+         notarization), which needs no entitlement exceptions for
+         UserNotifications, SQLite, or NaturalLanguage. This dict is
+         intentionally empty. -->
+</dict>
+</plist>

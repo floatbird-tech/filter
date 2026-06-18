@@ -1,0 +1,5 @@
+.build/
+filter.app/
+filter.zip
+*.xcodeproj
+.DS_Store
