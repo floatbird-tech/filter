@@ -5,8 +5,8 @@
 # filter is a native SwiftPM menu-bar app, so there is no Electron/Node step:
 # `make app` compiles the release binary and assembles filter.app (ad-hoc
 # signed — enough to launch and show the menu-bar icon; not Gatekeeper-
-# notarized, same as aloud-desktop's unsigned build). This script then zips the
-# bundle into release/*.zip, the same output convention aloud-desktop's
+# notarized, same as aloud's unsigned build). This script then zips the
+# bundle into release/*.zip, the same output convention aloud's
 # ci/build-app.sh uses, so the release mirror (.github/workflows/mirror.yml)
 # can attach it uniformly. Run from the filter/ directory on a macOS runner.
 
