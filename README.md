@@ -1,5 +1,19 @@
 # filter
 
+> **Public mirror.** filter — a plain-English VIP filter for your Mac notifications. Write rules the way you'd say them; it matches every notification on-device and re-raises only the important ones as sticky alerts. Nothing leaves your Mac.
+>
+> This repository is a read-only mirror of a subtree of the private
+> [floatbird](https://floatbird.com) monorepo, published automatically on each
+> release. The canonical source lives in the private repo, so issues and pull
+> requests opened here may not be monitored. Released binaries (where present)
+> are attached to this repo's [Releases](../../releases).
+>
+> Licensed under the MIT License — see [LICENSE](./LICENSE).
+
+---
+
+# filter
+
 A tiny macOS menu-bar app that reads your **incoming notification stream**,
 matches each one against **plain-English rules** — on-device, nothing uploaded —
 and **re-raises only the important ones** as its own sticky alerts. A VIP filter
